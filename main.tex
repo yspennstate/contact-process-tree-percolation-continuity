@@ -1,0 +1,218 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\T}{\mathbb{T}_d}
+\newcommand{\lp}{\lambda_p}
+\newcommand{\lc}{\lambda_{p}^{\complement}}
+
+\title[Continuity of the percolation transitions of the contact process on trees]{Continuity of the infected and healthy percolation transitions of the stationary contact process on regular trees}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+For the contact process on the $d$-regular tree, $d\ge3$, in its upper invariant law, Fernley and Jacob studied the thresholds $\lambda_p$ and $\lambda_p^{\complement}$ for percolation of the infected and of the healthy vertices, and asked whether these transitions are continuous. We prove that they are: no infinite infected cluster exists at $\lambda_p$, no infinite healthy cluster exists at $\lambda_p^{\complement}$, and both percolation probabilities are continuous at their thresholds. On the percolating side the percolation probability is at most $d\,(2d|\rho(\lambda)-\rho(a)|/(d-2))^{1/3}$, where $\rho$ is the stationary density of infected vertices and $a$ is the threshold. The proof combines an inequality for invariant thinnings of positively associated random subsets of the tree, proved with the mass-transport principle, with Pemantle's theorem that the survival probability is continuous when the global and local survival thresholds differ, which they do by results of Pemantle, Liggett and Stacey. The question of the derivatives at the thresholds remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\T$ be the $d$-regular tree, $d\ge3$, with a fixed vertex $o$, the root. The contact process on $\T$ with infection rate $\lambda>0$ per edge and recovery rate $1$ has an upper invariant law $\bar\nu_\lambda$, the limit as $t\to\infty$ of the law at time $t$ of the process started with every vertex infected~\cite{Lig85}. Write $X_\lambda$ for a random set of vertices with law $\bar\nu_\lambda$; these are the infected vertices in the stationary state, and $V(\T)\setminus X_\lambda$ are the healthy ones. Let
+\[
+ \rho(\lambda)=\Pb(o\in X_\lambda).
+\]
+By self-duality, $\rho(\lambda)$ is the probability that the contact process started from the single infected vertex $o$ survives forever. In particular $\rho$ is nondecreasing, and it is positive for $\lambda>\lambda_1$ and zero for $\lambda<\lambda_1$, where $\lambda_1$ is the first critical value of Pemantle~\cite{Pem92}.
+
+Fernley and Jacob~\cite{FJ26} studied the percolation of the two colours in this stationary state. Let
+\begin{align*}
+ \theta^{\mathrm{inf}}(\lambda)&=\Pb(o\text{ lies in an infinite component of }X_\lambda),\\
+ \theta^{\mathrm{hea}}(\lambda)&=\Pb(o\text{ lies in an infinite component of }V(\T)\setminus X_\lambda),
+\end{align*}
+where components are taken in the subgraph of $\T$ induced by the set. By the graphical construction recalled in Section~\ref{sec:contact}, $X_\lambda$ can be coupled to increase with $\lambda$, so $\theta^{\mathrm{inf}}$ is nondecreasing and $\theta^{\mathrm{hea}}$ is nonincreasing. The thresholds, introduced on general graphs by Liggett and Steif~\cite{LS06} (infected) and discussed by R\'ath and Valesin~\cite{RV22} (healthy), and studied on $\T$ in~\cite{FJ26}, are
+\[
+ \lp=\sup\{\lambda:\theta^{\mathrm{inf}}(\lambda)=0\},\qquad
+ \lc=\inf\{\lambda:\theta^{\mathrm{hea}}(\lambda)=0\}.
+\]
+(Since $\T$ is countable and the law of $X_\lambda$ is invariant under the automorphisms of $\T$, an infinite infected component exists with positive probability if and only if $\theta^{\mathrm{inf}}(\lambda)>0$, and likewise for the healthy colour.) Fernley and Jacob prove $\lambda_1<\lp\le 1/(d-2)$ \cite[Theorem~2.1]{FJ26} and $\lambda_1<\lc\le 1+1/(d-2)$ \cite[Theorem~2.4]{FJ26} for every $d\ge3$; since $\lambda_1>0$, both thresholds lie in $(0,\infty)$. On the basis of simulations on large random regular graphs they suggest that both transitions are continuous, and leave this as an open problem, together with the question of whether the healthy percolation probability has a continuous derivative at $\lc$ while the infected one does not at $\lp$~\cite[Section~2]{FJ26}. We answer the first question.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge3$. Then $\theta^{\mathrm{inf}}(\lp)=0$ and $\theta^{\mathrm{hea}}(\lc)=0$. Moreover, $\theta^{\mathrm{inf}}$ is continuous at $\lp$ and $\theta^{\mathrm{hea}}$ is continuous at $\lc$, with
+\begin{equation}\label{eq:modulus}
+\begin{aligned}
+ \theta^{\mathrm{inf}}(\lambda)&\le d\Bigl(\frac{2d}{d-2}\bigl(\rho(\lambda)-\rho(\lp)\bigr)\Bigr)^{1/3}\quad(\lambda>\lp),\\
+ \theta^{\mathrm{hea}}(\lambda)&\le d\Bigl(\frac{2d}{d-2}\bigl(\rho(\lc)-\rho(\lambda)\bigr)\Bigr)^{1/3}\quad(\lambda<\lc).
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+Since $\theta^{\mathrm{inf}}$ vanishes on $(0,\lp]$ and $\theta^{\mathrm{hea}}$ vanishes on $[\lc,\infty)$, continuity at the threshold means continuity from the percolating side, and this is what~\eqref{eq:modulus} gives once $\rho$ is known to be continuous. We do not address continuity of $\theta^{\mathrm{inf}}$ on $(\lp,\infty)$ or of $\theta^{\mathrm{hea}}$ on $(0,\lc)$. The bound~\eqref{eq:modulus} is a modulus in the single-site density, not in $\lambda$; see the open problems at the end of the paper.
+
+The proof has two ingredients. The first is a general inequality, Proposition~\ref{prop:thinning} below, for a pair of jointly invariant random subsets $Y\subseteq X$ of $V(\T)$ with $X$ positively associated: it bounds the percolation probability of $X$ by that of $Y$ and the density of $X\setminus Y$. It is proved by comparing, through the mass-transport principle, the mean excess degree of the union of the bi-infinite paths of $X$ before and after the vertices of $X\setminus Y$ are removed, in the style of H\"aggstr\"om~\cite{Hag97} and of Benjamini, Lyons, Peres and Schramm~\cite{BLPS99,BLPS99b}, whose proof that critical Bernoulli percolation on nonamenable unimodular graphs has no infinite clusters also rests on the mass-transport principle; three infinite arms from the root through distinct neighbours, whose probability positive association bounds below by the cube of the one-arm probability, are what produce the exponent $1/3$. The second ingredient is the continuity of $\rho$ in $\lambda$. This is a theorem of Pemantle~\cite[Theorem~6.6]{Pem92}, valid on a homogeneous tree whenever the first critical value is strictly smaller than the threshold for local survival; that separation is proved by Pemantle for $d\ge4$~\cite[Theorem~2.2(ii)--(iv)]{Pem92} and by Liggett~\cite{Lig96} and Stacey~\cite{Sta96} for $d=3$. Only left-continuity of $\rho$ needs this input; right-continuity holds on any graph.
+
+\section{An inequality for invariant thinnings}\label{sec:thinning}
+
+Write $\mathrm{Aut}(\T)$ for the automorphism group of $\T$. A random subset $X$ of $V(\T)$ is \emph{positively associated} if $\Pb(A\cap B)\ge\Pb(A)\Pb(B)$ for all events $A,B$ that are increasing in $X$ and depend on the states of finitely many vertices (for the measures considered here this extends to all increasing events by approximation). For a random set $Z$ let $\theta_Z$ be the probability that $o$ lies in an infinite component of the subgraph of $\T$ induced by $Z$.
+
+\begin{proposition}\label{prop:thinning}
+Let $d\ge3$ and let $Y\subseteq X$ be random subsets of $V(\T)$ whose joint law is invariant under $\mathrm{Aut}(\T)$. Suppose that the law of $X$ is positively associated, and let $\delta=\Pb(o\in X\setminus Y)$. Then
+\begin{equation}\label{eq:thinning}
+ (d-2)\Bigl(\frac{\theta_X}{d}\Bigr)^3\le 2d\,\delta+(d-2)\,\theta_Y .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Arms.} For a neighbour $v$ of $o$ let $A_v$ be the event that $X$ contains an infinite simple path $o=x_0,x_1,x_2,\dots$ with $x_1=v$. Each $A_v$ is increasing in $X$, the $d$ events $A_v$ have a common probability $s$ by invariance (the stabiliser of $o$ acts transitively on its neighbours), and their union is the event that $o$ lies in an infinite component of $X$. Hence $s\ge\theta_X/d$. Let $A_v^{(n)}$ be the event that $X$ contains a simple path from $o$ through $v$ to a vertex at distance $n$ from $o$. These events depend on finitely many vertices, are increasing, and decrease to $A_v$ as $n\to\infty$ because $\T$ is locally finite (K\H{o}nig's lemma). Positive association applied to $A_u^{(n)}\cap A_v^{(n)}$ and $A_w^{(n)}$, and then to $A_u^{(n)}$ and $A_v^{(n)}$, gives $\Pb(A_u^{(n)}\cap A_v^{(n)}\cap A_w^{(n)})\ge\Pb(A_u^{(n)})\Pb(A_v^{(n)})\Pb(A_w^{(n)})$, and letting $n\to\infty$,
+\begin{equation}\label{eq:three-arms}
+ \Pb(A_u\cap A_v\cap A_w)\ge s^3\qquad\text{for distinct neighbours }u,v,w\text{ of }o.
+\end{equation}
+
+\emph{The bi-infinite core.} Let $B$ be the subgraph of $\T$ formed by the vertices and edges of all bi-infinite simple paths contained in $X$. Let $K$ be the number of neighbours $v$ of $o$ for which $A_v$ occurs. If $K\ge2$, two arms in different directions concatenate to a bi-infinite path through $o$, and every edge from $o$ to a neighbour $v$ with $A_v$ lies on such a path; conversely, an edge of $B$ at $o$ is the first edge of an infinite arm. So the degree of $o$ in $B$ is $D=K\mathbf 1_{\{K\ge2\}}$, and $o\in B$ if and only if $K\ge2$. By~\eqref{eq:three-arms},
+\[
+ \E\binom D3=\E\binom K3=\sum_{\{u,v,w\}}\Pb(A_u\cap A_v\cap A_w)\ge\binom d3 s^3 .
+\]
+For $0\le k\le d$ we have $(k-2)_+\ge(d-2)\binom k3\big/\binom d3$: both sides vanish for $k\le2$, and for $3\le k\le d$ this says $\binom k3/(k-2)\le\binom d3/(d-2)$, which holds because $\binom k3/(k-2)=k(k-1)/6$ is increasing in $k$. Since $D-2\mathbf 1_{\{o\in B\}}=(D-2)_+$,
+\begin{equation}\label{eq:core}
+ \E\bigl[D-2\,\mathbf 1_{\{o\in B\}}\bigr]\ge(d-2)s^3 .
+\end{equation}
+
+\emph{Removing the discrepancy.} Let $B'$ be the subgraph of $B$ induced by the vertices of $B$ that lie in $Y$; it is a forest, every vertex of which is in $Y$. Let $D'$ be the degree of $o$ in $B'$, with $D'=0$ if $o\notin B'$. If $o\in X\setminus Y$, then $D'-2\mathbf 1_{\{o\in B'\}}=0\ge D-2\mathbf 1_{\{o\in B\}}-D$. Otherwise $\mathbf 1_{\{o\in B'\}}=\mathbf 1_{\{o\in B\}}$ and $D-D'$ is at most the number of neighbours of $o$ in $X\setminus Y$. In both cases
+\[
+ D'-2\mathbf 1_{\{o\in B'\}}\ \ge\ D-2\mathbf 1_{\{o\in B\}}-d\,\mathbf 1_{\{o\in X\setminus Y\}}-\#\{v\sim o:\ v\in X\setminus Y\},
+\]
+and taking expectations, using invariance and~\eqref{eq:core},
+\begin{equation}\label{eq:after}
+ \E\bigl[D'-2\,\mathbf 1_{\{o\in B'\}}\bigr]\ge(d-2)s^3-2d\delta .
+\end{equation}
+
+\emph{Mass transport.} Split $D'-2\mathbf 1_{\{o\in B'\}}$ according to whether $o$ lies in a finite or an infinite component of $B'$. On the event that $o$ lies in an infinite component of $B'$, it lies in an infinite component of $Y$ and $D'-2\le d-2$; the expectation of this part is at most $(d-2)\theta_Y$. For the finite components, let each vertex $x$ of a finite component $C$ of $B'$ send mass $(\deg_{B'}(x)-2)/|C|$ to each vertex of $C$. The mass sent from $x$ to $y$ is a bounded function of $(x,y)$ and the configuration that is diagonally invariant under $\mathrm{Aut}(\T)$, and $\T$ is unimodular, so the mass-transport principle~\cite{BLPS99} applies to its positive and negative parts. The expected mass sent from $o$ is $\E[(D'-2)\mathbf 1_{\{o\in B',\,|C(o)|<\infty\}}]$. The mass received at a vertex of a finite component $C$ with $k$ vertices is $k^{-1}\sum_{x\in C}(\deg_{B'}(x)-2)=k^{-1}(2(k-1)-2k)=-2/k<0$, because $C$ is a tree. Hence the finite components contribute a nonpositive amount, and
+\[
+ \E\bigl[D'-2\,\mathbf 1_{\{o\in B'\}}\bigr]\le(d-2)\theta_Y .
+\]
+Together with~\eqref{eq:after} and $s\ge\theta_X/d$ this proves~\eqref{eq:thinning}.
+\end{proof}
+
+\begin{remark}
+In particular, if $\theta_X>0$ and $\delta<(d-2)\theta_X^3/(2d^4)$, then $\theta_Y>0$: an invariant thinning that removes a set of sufficiently small density cannot destroy all infinite components of a positively associated set. Positive association enters only through~\eqref{eq:three-arms}, and $d\ge3$ only through the factor $d-2$: on the line a single infinite path need not branch, and the inequality is empty.
+\end{remark}
+
+\section{The contact process}\label{sec:contact}
+
+We recall the graphical construction. For each ordered pair $(x,y)$ of neighbours in $\T$ let $N_{xy}$ be a Poisson process of rate $\Lambda$ on $\mathbb R$, marked by independent uniform variables on $[0,1]$, and for each vertex $x$ let $R_x$ be a Poisson process of rate $1$ on $\mathbb R$, all independent. For $\lambda\le\Lambda$, a point of $N_{xy}$ with mark at most $\lambda/\Lambda$ is an infection arrow from $x$ to $y$ at rate $\lambda$, and the points of $R_x$ are recovery marks. A vertex $v$ belongs to $X_\lambda$ if there are, for every $t>0$, a vertex $u$ and a path from $(u,-t)$ to $(v,0)$ that moves forward in time, avoids recovery marks and jumps along infection arrows at rate $\lambda$. Equivalently, the dual process started from $v$ at time $0$ and run backwards in time survives. This set has the upper invariant law $\bar\nu_\lambda$~\cite{Lig85}, and $\Pb(o\in X_\lambda)$ is the survival probability from a single site, which is $\rho(\lambda)$.
+
+The construction has four properties that we use.
+\begin{enumerate}
+\item[(a)] \emph{Monotone coupling.} If $\lambda'\le\lambda$ then $X_{\lambda'}\subseteq X_\lambda$, since every arrow at rate $\lambda'$ is an arrow at rate $\lambda$.
+\item[(b)] \emph{Joint invariance.} The joint law of $(X_\lambda)_{\lambda\le\Lambda}$ is invariant under $\mathrm{Aut}(\T)$, since the Poisson processes are.
+\item[(c)] \emph{Discrepancy.} For $\lambda'\le\lambda$, $\Pb(o\in X_\lambda\setminus X_{\lambda'})=\rho(\lambda)-\rho(\lambda')$, by (a).
+\item[(d)] \emph{Association.} The law of $X_\lambda$ is positively associated, and so is the law of its complement $V(\T)\setminus X_\lambda$. The first statement is the positive association of the upper invariant measure of an attractive spin system~\cite[Chapter~II, Section~2]{Lig85}, which goes back to Harris~\cite{Har77}; it can also be read off the construction above, since $\{v\in X_\lambda\}$ is increasing in the infection arrows and decreasing in the recovery marks, and independent Poisson processes are positively associated with respect to this mixed order. For the complement, an event increasing in $V(\T)\setminus X_\lambda$ is decreasing in $X_\lambda$, and two decreasing events of a positively associated set are positively correlated.
+\end{enumerate}
+
+\begin{lemma}\label{lem:rho}
+For $d\ge3$, the function $\rho$ is continuous on $(0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+Right-continuity holds on any graph: $\rho(\lambda)=\inf_{t>0}\Pb(\text{the process from }\{o\}\text{ is alive at time }t)$, each function in the infimum is continuous and nondecreasing in $\lambda$ (continuity: in the coupling above, up to time $t$ the process from $\{o\}$ at rate $\Lambda$ uses almost surely finitely many arrows, and the probability that one of their marks lies between $\lambda'/\Lambda$ and $\lambda/\Lambda$ tends to $0$ as $\lambda'\to\lambda$), and an infimum of such functions is upper semicontinuous and nondecreasing, hence right-continuous. Full continuity on a homogeneous tree in which each vertex has $n+1$ neighbours is~\cite[Theorem~6.6]{Pem92} under the hypothesis $\lambda_1<\lambda_a$, where $\lambda_a$ is the infimum of the $\lambda$ for which the root is reinfected at arbitrarily large times with positive probability. With $n=d-1$, this hypothesis is~\cite[Theorem~2.2(ii)--(iv)]{Pem92} (see the remark following it) for $d\ge4$. For $d=3$, Liggett~\cite{Lig96} and Stacey~\cite{Sta96} prove that the binary tree has a phase of weak survival, that is, $\lambda_1<\lambda_2$, where $\lambda_2$ is the infimum of the $\lambda$ for which the root is infected at arbitrarily large times with positive probability; this $\lambda_2$ is Pemantle's $\lambda_a$ (not his $\lambda_2$, which is defined with a $\liminf$ and satisfies $\lambda_a\le\lambda_2$). An independent proof of the continuity of $\rho$ on periodic trees, which include $\T$, that does not use the separation is given by Huang~\cite[Lemma~4 and Remark~2]{Hua20}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\emph{The infected transition.} Let $\lambda'<\lp$. Apply Proposition~\ref{prop:thinning} with $X=X_{\lp}$ and $Y=X_{\lambda'}$; the hypotheses hold by (a), (b) and (d). Here $\theta_Y=\theta^{\mathrm{inf}}(\lambda')=0$ by the definition of $\lp$ and monotonicity, and $\delta=\rho(\lp)-\rho(\lambda')$ by (c). So
+\[
+ \theta^{\mathrm{inf}}(\lp)\le d\Bigl(\frac{2d}{d-2}\bigl(\rho(\lp)-\rho(\lambda')\bigr)\Bigr)^{1/3}
+\]
+for every $\lambda'<\lp$, and the right side tends to $0$ as $\lambda'\uparrow\lp$ by the left-continuity of $\rho$ at $\lp$ (Lemma~\ref{lem:rho}). Hence $\theta^{\mathrm{inf}}(\lp)=0$. For $\lambda>\lp$, apply the proposition again with $X=X_\lambda$ and $Y=X_{\lp}$, now with $\theta_Y=0$; this is the first bound in~\eqref{eq:modulus}. Its right side tends to $0$ as $\lambda\downarrow\lp$ by right-continuity of $\rho$, so $\theta^{\mathrm{inf}}$ is continuous at $\lp$.
+
+\emph{The healthy transition.} Let $\lambda'>\lc$, and apply Proposition~\ref{prop:thinning} with $X=V(\T)\setminus X_{\lc}$ and $Y=V(\T)\setminus X_{\lambda'}$. Then $Y\subseteq X$ by (a), the pair is jointly invariant by (b), $X$ is positively associated by (d), $\theta_Y=\theta^{\mathrm{hea}}(\lambda')=0$ by the definition of $\lc$, and $\delta=\Pb(o\in X_{\lambda'}\setminus X_{\lc})=\rho(\lambda')-\rho(\lc)$. Letting $\lambda'\downarrow\lc$ and using right-continuity of $\rho$ gives $\theta^{\mathrm{hea}}(\lc)=0$; this step needs no input on trees beyond Proposition~\ref{prop:thinning}. For $\lambda<\lc$, take $X=V(\T)\setminus X_\lambda$ and $Y=V(\T)\setminus X_{\lc}$; this gives the second bound in~\eqref{eq:modulus}, whose right side tends to $0$ as $\lambda\uparrow\lc$ by the left-continuity of $\rho$ at $\lc$. \qed
+
+\begin{remark}
+The proof uses the specific contact process only through properties (a)--(d) and the continuity of $\rho$ at the two thresholds. The same argument applies to any monotone family of random subsets of $\T$ whose joint law is invariant under $\mathrm{Aut}(\T)$, each of which (and, for the healthy statement, each complement) is positively associated, whose one-site density is continuous in the parameter, and whose thresholds lie in the interior of the parameter range, for instance the stationary states of other attractive spin systems on $\T$.
+\end{remark}
+
+\section*{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Derivatives at the thresholds.} Fernley and Jacob also ask whether $\theta^{\mathrm{hea}}$ has a continuous derivative at $\lc$ while $\theta^{\mathrm{inf}}$ does not at $\lp$~\cite[Section~2]{FJ26}. Theorem~\ref{thm:main} does not address this. Our method gives only an upper bound: Proposition~\ref{prop:thinning} controls $\theta_X$ from above by the cube root of the density of a discrepancy, so it gives no lower bound on the percolation probabilities on the percolating side, and the upper bound, being of cube-root order in the density, can neither show that the one-sided derivative on the percolating side vanishes (which would need $\theta=o(|\lambda-\text{threshold}|)$) nor that it is positive (which needs a lower bound). A lower bound needs an argument producing infinite clusters, for example a recursive analysis along the tree of the probability that the stationary state contains an infinite monochromatic ray, which the mass-transport comparison does not provide.
+
+\item \emph{A modulus in $\lambda$.} Is $\theta^{\mathrm{inf}}(\lambda)\le C(\lambda-\lp)^{\beta}$ for some $\beta>0$ near $\lp$, and similarly at $\lc$? By~\eqref{eq:modulus} it suffices that $\rho$ be H\"older continuous at the two thresholds. The missing input is a rate in Lemma~\ref{lem:rho}: Pemantle's continuity argument~\cite[Section~6]{Pem92} is a coupling with a process on a tree with a severed edge and gives no rate. Both thresholds lie strictly above $\lambda_1$~\cite{FJ26}, where $\rho$ is positive, so a Lipschitz bound for $\rho$ in the supercritical phase would give the exponent $1/3$ in $\lambda$; we do not know such a bound.
+
+\item \emph{The exponent.} The exponent $1/3$ in~\eqref{eq:modulus} comes from requiring three infinite arms at the root in the proof of Proposition~\ref{prop:thinning}, and is not claimed to be a critical exponent. Do $\theta^{\mathrm{inf}}$ and $\theta^{\mathrm{hea}}$ vanish linearly at their thresholds, as the percolation probability of Bernoulli site percolation on $\T$ does at $p_c=1/(d-1)$? The cube is not lost at~\eqref{eq:three-arms}: already for Bernoulli site percolation on $\T$, where the arms are conditionally independent given $o\in X$, the expected excess degree $\E[(D-2)_+]$ of the bi-infinite core is of order $\theta_X^3$ near $p_c$ (a direct computation: given $o\in X$ the $d$ arms are independent with a common probability $q$, so $\E[(D-2)_+]$ is asymptotic to $p\binom d3q^3$ while $\theta_X$ is asymptotic to $pdq$), and~\eqref{eq:three-arms} loses only a constant factor. A sharper exponent therefore needs a different comparison than the excess degree of the core, for instance one that counts all vertices of the infinite clusters rather than only the branch points of the core.
+
+\item \emph{Other graphs.} Is the infected percolation probability of the upper invariant law continuous at $\lp$ on $\mathbb Z^d$, $d\ge2$, or on nonamenable Cayley graphs other than trees? The proof uses two features of trees: the subgraph $B'$ is a forest, so every finite component has total excess degree exactly $-2$, and three infinite arms at the root give a vertex of degree at least three in the union of bi-infinite paths. On a graph with cycles a finite component can have positive total excess, so the mass-transport step gives no sign, and arms leaving the root in different directions can meet again; both steps would have to be replaced.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+No data or code accompany the results; every statement is proved in the text. The \LaTeX\ source is in the repository \url{https://github.com/yspennstate/contact-process-tree-percolation-continuity}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Proposition~\ref{prop:thinning} and Theorem~\ref{thm:main}, with their proofs, were produced in December 2026 by an agent running OpenAI's Codex (GPT-6.2), working from the problem as stated in~\cite{FJ26}. Two other agents, running Anthropic's Claude on separate machines, each received only the written proof, re-derived every step, and tested inequality~\eqref{eq:thinning} numerically on Bernoulli site percolation on $\T$ with independent thinnings, using the exact tree recursion for the percolation probabilities; neither found an error. An agent running Anthropic's Claude wrote the text, and checked the statements of~\cite[Theorems~2.2 and~6.6]{Pem92} and the record of~\cite{FJ26} against their arXiv versions. No proof assistant was used, and no computation enters any proof. The questions answered here are due to Fernley and Jacob~\cite{FJ26}, and the percolation thresholds to Liggett and Steif~\cite{LS06} and R\'ath and Valesin~\cite{RV22}; the continuity of the survival probability is due to Pemantle~\cite{Pem92} (see also~\cite{Hua20}), the separation of the thresholds it requires to Pemantle~\cite{Pem92}, Liggett~\cite{Lig96} and Stacey~\cite{Sta96}, and the mass-transport principle in this form to H\"aggstr\"om~\cite{Hag97} and to Benjamini, Lyons, Peres and Schramm~\cite{BLPS99}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{BLPS99} I.~Benjamini, R.~Lyons, Y.~Peres and O.~Schramm, \emph{Group-invariant percolation on graphs}, Geom.\ Funct.\ Anal.\ \textbf{9} (1999), 29--66.
+
+\bibitem{BLPS99b} I.~Benjamini, R.~Lyons, Y.~Peres and O.~Schramm, \emph{Critical percolation on any nonamenable group has no infinite clusters}, Ann.\ Probab.\ \textbf{27} (1999), 1347--1356.
+
+\bibitem{Hag97} O.~H\"aggstr\"om, \emph{Infinite clusters in dependent automorphism invariant percolation on trees}, Ann.\ Probab.\ \textbf{25} (1997), 1423--1436.
+
+\bibitem{Hua20} X.~Huang, \emph{Exponential growth and continuous phase transitions for the contact process on trees}, Electron.\ J.\ Probab.\ \textbf{25} (2020), Paper No.~77, 1--21.
+
+\bibitem{LS06} T.~M.~Liggett and J.~E.~Steif, \emph{Stochastic domination: the contact process, Ising models and FKG measures}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{42} (2006), 223--243.
+
+\bibitem{RV22} B.~R\'ath and D.~Valesin, \emph{On the threshold of spread-out contact process percolation}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{58} (2022), 1808--1848.
+
+\bibitem{FJ26} J.~Fernley and E.~Jacob, \emph{Percolation of the contact process on the regular tree}, arXiv:2609.09972, 2026.
+
+\bibitem{Har77} T.~E.~Harris, \emph{A correlation inequality for Markov processes in partially ordered state spaces}, Ann.\ Probab.\ \textbf{5} (1977), 451--454.
+
+\bibitem{Lig85} T.~M.~Liggett, \emph{Interacting Particle Systems}, Grundlehren der mathematischen Wissenschaften~276, Springer, New York, 1985.
+
+\bibitem{Lig96} T.~M.~Liggett, \emph{Multiple transition points for the contact process on the binary tree}, Ann.\ Probab.\ \textbf{24} (1996), 1675--1710.
+
+\bibitem{Pem92} R.~Pemantle, \emph{The contact process on trees}, Ann.\ Probab.\ \textbf{20} (1992), 2089--2116. \url{https://doi.org/10.1214/aop/1176989541}
+
+\bibitem{Sta96} A.~M.~Stacey, \emph{The existence of an intermediate phase for the contact process on trees}, Ann.\ Probab.\ \textbf{24} (1996), 1711--1726.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
